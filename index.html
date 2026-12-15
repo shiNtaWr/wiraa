@@ -1,0 +1,1081 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday Haikal 💙</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Trebuchet MS', Arial, sans-serif;
+    background: linear-gradient(135deg, #e5f5ff, #b5e1fa, #eaf7ff);
+    color: #397da5;
+    min-height: 100vh;
+    overflow-x: hidden;
+}
+
+button {
+    font-family: inherit;
+    cursor: pointer;
+}
+
+/* LOADING */
+#loading {
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    background: linear-gradient(135deg, #e5f5ff, #a8dafa);
+    text-align: center;
+    padding: 20px;
+}
+
+.loading-flower {
+    font-size: clamp(55px, 12vw, 85px);
+    animation: spin 4s linear infinite;
+    margin-bottom: 20px;
+}
+
+@keyframes spin {
+    to { transform: rotate(360deg); }
+}
+
+.loading-title {
+    font-size: clamp(22px, 5vw, 34px);
+    font-weight: bold;
+    color: #347eae;
+}
+
+.loading-sub {
+    margin-top: 12px;
+    font-size: 14px;
+}
+
+.loading-bar {
+    width: min(220px, 65vw);
+    height: 8px;
+    border-radius: 20px;
+    background: white;
+    margin-top: 25px;
+    overflow: hidden;
+}
+
+.loading-progress {
+    height: 100%;
+    width: 0;
+    background: #469ed3;
+    animation: load 2.3s forwards;
+    border-radius: 20px;
+}
+
+@keyframes load {
+    to { width: 100%; }
+}
+
+/* PASSWORD */
+#lockScreen,
+#successScreen {
+    display: none;
+    min-height: 100vh;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+}
+
+.lock-card {
+    width: min(420px, 100%);
+    background: rgba(255,255,255,.9);
+    border: 2px solid white;
+    border-radius: 28px;
+    padding: clamp(22px, 5vw, 35px);
+    text-align: center;
+    box-shadow: 0 12px 35px rgba(66,139,180,.15);
+}
+
+.lock-icon {
+    font-size: 48px;
+    margin-bottom: 12px;
+}
+
+.lock-card h2 {
+    font-size: clamp(22px, 5vw, 29px);
+    margin-bottom: 10px;
+}
+
+.lock-card p {
+    font-size: 14px;
+    line-height: 1.8;
+}
+
+#codeDisplay {
+    margin: 22px auto;
+    min-height: 48px;
+    border-radius: 15px;
+    background: #e8f6ff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    letter-spacing: 12px;
+    font-size: 24px;
+    font-weight: bold;
+    padding-left: 12px;
+    color: #347eae;
+}
+
+.keypad {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+    max-width: 290px;
+    margin: auto;
+}
+
+.keypad button {
+    border: 0;
+    background: #d9efff;
+    color: #347eae;
+    border-radius: 14px;
+    padding: 14px 5px;
+    font-size: 19px;
+    font-weight: bold;
+    transition: .2s;
+}
+
+.keypad button:active {
+    transform: scale(.94);
+    background: #a8d9f7;
+}
+
+.keypad .special {
+    background: #c5e7fb;
+    font-size: 14px;
+}
+
+#hint {
+    color: #e078a3;
+    margin-top: 14px;
+    font-size: 13px;
+    min-height: 35px;
+    line-height: 1.5;
+}
+
+/* SUCCESS SCREEN */
+#successScreen h1 {
+    color: #347eae;
+    font-size: clamp(27px, 6vw, 38px);
+    margin-bottom: 10px;
+}
+
+#successScreen h2 {
+    color: #e27da9;
+    margin-bottom: 15px;
+    font-size: clamp(22px, 5vw, 30px);
+}
+
+.success-emoji {
+    font-size: 65px;
+    margin-bottom: 15px;
+    animation: bounce 1s infinite alternate;
+}
+
+@keyframes bounce {
+    to { transform: translateY(-9px); }
+}
+
+/* WEBSITE */
+#website {
+    display: none;
+    min-height: 100vh;
+    padding: 20px 14px 35px;
+}
+
+.top-decoration {
+    text-align: center;
+    font-size: 17px;
+    letter-spacing: 8px;
+    margin: 5px 0 15px;
+}
+
+.progress-area {
+    width: min(650px, 100%);
+    margin: auto;
+}
+
+.progress-text {
+    display: flex;
+    justify-content: space-between;
+    font-size: 12px;
+    margin-bottom: 7px;
+}
+
+.progress-track {
+    width: 100%;
+    height: 7px;
+    background: rgba(255,255,255,.7);
+    border-radius: 20px;
+    overflow: hidden;
+}
+
+#progress {
+    height: 100%;
+    width: 9%;
+    background: #438fbe;
+    border-radius: 20px;
+    transition: .4s;
+}
+
+.card {
+    width: min(650px, 100%);
+    min-height: 430px;
+    margin: 22px auto;
+    background: rgba(255,255,255,.9);
+    border: 2px solid white;
+    border-radius: 30px;
+    padding: clamp(22px, 5vw, 42px);
+    box-shadow: 0 12px 35px rgba(57,125,164,.13);
+    text-align: center;
+    display: none;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    overflow: hidden;
+    animation: appear .45s ease;
+}
+
+.card.active {
+    display: flex;
+}
+
+@keyframes appear {
+    from { opacity: 0; transform: translateY(12px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.emoji {
+    font-size: clamp(45px, 9vw, 65px);
+    margin-bottom: 17px;
+}
+
+.card h1 {
+    font-size: clamp(25px, 5.5vw, 37px);
+    color: #347eae;
+    margin-bottom: 15px;
+    line-height: 1.3;
+}
+
+.card h2 {
+    font-size: clamp(21px, 4.5vw, 29px);
+    margin-bottom: 15px;
+    color: #4389b4;
+}
+
+.card p {
+    font-size: clamp(14px, 2.5vw, 17px);
+    line-height: 1.9;
+    max-width: 490px;
+}
+
+.small-note {
+    font-size: 12px !important;
+    color: #80a9c3;
+    margin-top: 16px;
+}
+
+.navigation {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 12px;
+    margin: 15px auto;
+    flex-wrap: wrap;
+}
+
+.nav-btn {
+    border: none;
+    background: #4d9bc9;
+    color: white;
+    padding: 12px 25px;
+    border-radius: 30px;
+    font-size: 14px;
+    font-weight: bold;
+    box-shadow: 0 5px 12px rgba(57,125,164,.15);
+    transition: .2s;
+}
+
+.nav-btn:hover {
+    background: #347eae;
+    transform: translateY(-2px);
+}
+
+.nav-btn.secondary {
+    background: white;
+    color: #4389b4;
+    border: 1px solid #b8def3;
+}
+
+.slide-number {
+    text-align: center;
+    font-size: 12px;
+    color: #6696b4;
+    margin-top: 12px;
+}
+
+/* CALENDAR */
+.calendar {
+    width: min(340px, 100%);
+    background: #eff9ff;
+    border-radius: 20px;
+    padding: 17px;
+    margin-top: 12px;
+}
+
+.calendar h3 {
+    margin-bottom: 15px;
+    color: #347eae;
+    font-size: 19px;
+}
+
+.calendar-grid {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 5px;
+}
+
+.calendar-grid span {
+    aspect-ratio: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: clamp(11px, 2.5vw, 14px);
+    border-radius: 50%;
+}
+
+.day-name {
+    font-weight: bold;
+    color: #6e9fbd;
+}
+
+.heart-day {
+    background: #ffb7d2;
+    color: white;
+    font-weight: bold;
+    border-radius: 50%;
+    box-shadow: 0 0 0 4px #ffe0ec;
+}
+
+/* MESSAGE BOX */
+.message-box {
+    background: #eaf7ff;
+    border: 1px solid #cce9fa;
+    border-radius: 18px;
+    padding: 17px;
+    width: 100%;
+    max-width: 470px;
+    margin-top: 12px;
+    line-height: 1.8;
+    font-size: 14px;
+}
+
+.reason-list {
+    display: grid;
+    gap: 9px;
+    width: 100%;
+    max-width: 450px;
+    margin-top: 12px;
+}
+
+.reason {
+    background: #edf8ff;
+    padding: 12px;
+    border-radius: 14px;
+    font-size: 14px;
+}
+
+/* CANDLES */
+.candle-area {
+    display: flex;
+    justify-content: center;
+    align-items: flex-end;
+    gap: clamp(20px, 7vw, 42px);
+    min-height: 190px;
+    margin: 20px 0;
+}
+
+.candle-wrap {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    cursor: pointer;
+    user-select: none;
+}
+
+.flame {
+    width: 22px;
+    height: 34px;
+    background: radial-gradient(ellipse at 50% 70%, #fff7a8 0%, #ffb84d 45%, #ff7d5c 75%);
+    border-radius: 50% 50% 45% 45%;
+    animation: flicker .5s infinite alternate;
+    margin-bottom: 5px;
+    filter: drop-shadow(0 0 8px #ffbb61);
+}
+
+@keyframes flicker {
+    from { transform: rotate(-5deg) scale(.95); }
+    to { transform: rotate(5deg) scale(1.08); }
+}
+
+.candle {
+    width: clamp(30px, 8vw, 42px);
+    height: clamp(105px, 20vw, 135px);
+    border-radius: 9px 9px 5px 5px;
+    background: repeating-linear-gradient(
+        135deg,
+        #78bfe9,
+        #78bfe9 10px,
+        #c4eaff 10px,
+        #c4eaff 20px
+    );
+    box-shadow: inset -5px 0 7px rgba(40,110,150,.12);
+    position: relative;
+}
+
+.candle::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 50%;
+    width: 3px;
+    height: 9px;
+    background: #555;
+    transform: translateX(-50%);
+}
+
+.candle-wrap.off .flame {
+    display: none;
+}
+
+.candle-wrap.off .candle {
+    opacity: .6;
+}
+
+.candle-label {
+    margin-top: 8px;
+    font-size: 11px;
+    color: #6598b8;
+}
+
+#candleMessage {
+    min-height: 55px;
+    margin-top: 8px;
+    color: #d56e9b;
+    font-weight: bold;
+}
+
+/* FINAL */
+.final-heart {
+    font-size: clamp(55px, 12vw, 85px);
+    animation: heartbeat 1.2s infinite;
+}
+
+@keyframes heartbeat {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.15); }
+}
+
+/* SPRINKLE RAMAI */
+.confetti {
+    position: fixed;
+    top: -35px;
+    z-index: 9999;
+    pointer-events: none;
+    user-select: none;
+    animation: sprinkleFall linear forwards;
+    will-change: transform, opacity;
+}
+
+@keyframes sprinkleFall {
+    0% {
+        transform: translateY(-5vh) rotate(0deg) scale(.5);
+        opacity: 0;
+    }
+    10% { opacity: 1; }
+    100% {
+        transform: translateY(110vh) rotate(900deg) scale(1.3);
+        opacity: 0;
+    }
+}
+
+.footer {
+    text-align: center;
+    font-size: 11px;
+    color: #6999b7;
+    margin-top: 20px;
+}
+
+@media (max-width: 480px) {
+    #website { padding: 13px 10px 25px; }
+
+    .card {
+        min-height: 430px;
+        border-radius: 24px;
+        margin: 17px auto;
+    }
+
+    .nav-btn {
+        padding: 11px 20px;
+    }
+}
+
+@media (min-width: 900px) {
+    .card { min-height: 470px; }
+}
+</style>
+</head>
+
+<body>
+
+<!-- LOADING -->
+<div id="loading">
+    <div class="loading-flower">🌸</div>
+    <div class="loading-title">Loading Your Surprise...</div>
+    <div class="loading-sub">Something special is waiting for you 💙</div>
+    <div class="loading-bar">
+        <div class="loading-progress"></div>
+    </div>
+</div>
+
+<!-- PASSWORD -->
+<section id="lockScreen">
+    <div class="lock-card">
+        <div class="lock-icon">🔐💙</div>
+        <h2>Wait a Minute!</h2>
+        <p>Sebelum membuka kejutan ini,<br>masukkan kode rahasianya dulu yaa.</p>
+
+        <div id="codeDisplay">••••••</div>
+
+        <div class="keypad">
+            <button onclick="pressKey('1')">1</button>
+            <button onclick="pressKey('2')">2</button>
+            <button onclick="pressKey('3')">3</button>
+            <button onclick="pressKey('4')">4</button>
+            <button onclick="pressKey('5')">5</button>
+            <button onclick="pressKey('6')">6</button>
+            <button onclick="pressKey('7')">7</button>
+            <button onclick="pressKey('8')">8</button>
+            <button onclick="pressKey('9')">9</button>
+            <button class="special" onclick="clearCode()">Hapus</button>
+            <button onclick="pressKey('0')">0</button>
+            <button class="special" onclick="checkCode()">OK</button>
+        </div>
+
+        <div id="hint">
+            Hint: tanggal yang punya arti spesial buat kita 😉
+        </div>
+    </div>
+</section>
+
+<!-- PASSWORD BERHASIL -->
+<section id="successScreen">
+    <div class="lock-card">
+        <div class="success-emoji">🥳💙</div>
+        <h1>YEYYY SAYANGGG!</h1>
+        <h2>BENERRR!! 🎉</h2>
+        <p>
+            Pinter banget pacarkuuu!
+            Akhirnya berhasil membuka kejutan ini.
+            Hehehe, siap-siap yaa! 💗
+        </p>
+
+        <button class="nav-btn" onclick="enterWebsite()" style="margin-top:25px">
+            OK, LANJUT! 💙
+        </button>
+    </div>
+</section>
+
+<!-- WEBSITE -->
+<main id="website">
+
+    <div class="top-decoration">♡ ✧ ˚₊‧ ☁️ ‧₊˚ ✧ ♡</div>
+
+    <div class="progress-area">
+        <div class="progress-text">
+            <span>Our Little Journey</span>
+            <span id="progressLabel">1 / 11</span>
+        </div>
+        <div class="progress-track">
+            <div id="progress"></div>
+        </div>
+    </div>
+
+    <!-- SLIDE 1 -->
+    <section class="card active">
+        <div class="emoji">🎁💙</div>
+        <h1>Happy Birthday, Haikal!</h1>
+        <p>
+            Yeayyy! Hari ini adalah hari spesial seseorang
+            yang sangat spesial juga buat aku.
+            Selamat datang di kejutan kecil yang aku buat
+            khusus untuk kamu.
+        </p>
+        <div class="message-box">
+            Hari ini kamu resmi bertambah umur,
+            tapi jangan khawatir...
+            tingkat ngeselinnya boleh tetap sama. 🤣
+        </div>
+        <p class="small-note">
+            Scroll hati kamu, bukan cuma halaman ini. Hehehe.
+        </p>
+    </section>
+
+    <!-- SLIDE 2 -->
+    <section class="card">
+        <div class="emoji">📅💗</div>
+        <h1>Save This Date!</h1>
+        <p>Desember 2026 punya satu tanggal yang paling spesial.</p>
+
+        <div class="calendar">
+            <h3>DECEMBER 2026</h3>
+            <div class="calendar-grid">
+                <span class="day-name">Min</span>
+                <span class="day-name">Sen</span>
+                <span class="day-name">Sel</span>
+                <span class="day-name">Rab</span>
+                <span class="day-name">Kam</span>
+                <span class="day-name">Jum</span>
+                <span class="day-name">Sab</span>
+
+                <span></span><span></span>
+                <span>1</span><span>2</span><span>3</span><span>4</span><span>5</span>
+                <span>6</span><span>7</span><span>8</span><span>9</span><span>10</span><span>11</span><span>12</span>
+                <span>13</span><span>14</span><span>15</span><span>16</span><span>17</span><span>18</span><span>19</span>
+                <span>20</span><span>21</span><span>22</span><span>23</span><span>24</span><span>25</span><span>26</span>
+                <span>27</span><span>28</span><span class="heart-day">29</span><span>30</span><span>31</span>
+            </div>
+        </div>
+
+        <p class="small-note">Tanggal 29, hari lahir manusia favoritku. 💙</p>
+    </section>
+
+    <!-- SLIDE 3 -->
+    <section class="card">
+        <div class="emoji">💌</div>
+        <h1>A Little Letter</h1>
+        <p>
+            Untuk Haikal tersayang...
+            mungkin aku nggak selalu bisa memberikan
+            hal-hal yang luar biasa, tapi aku selalu ingin
+            membuat kamu merasa dicintai.
+        </p>
+        <div class="message-box">
+            Terima kasih sudah hadir dan menjadi bagian
+            dari cerita hidupku. Semoga di umur yang baru
+            ini kamu selalu punya alasan untuk tersenyum.
+        </div>
+    </section>
+
+    <!-- SLIDE 4: KATA-KATA -->
+    <section class="card">
+        <div class="emoji">🧸💙</div>
+        <h1>Paket Gemas Buat Kamu!</h1>
+        <p>
+            Halo, pelanggan paling spesial!
+            Pesanan hari ini berisi:
+        </p>
+
+        <div class="message-box">
+            💙 1 paket sayang tanpa batas<br>
+            🫶 1000 pelukan virtual<br>
+            🌷 Doa baik sebanyak bintang<br>
+            😂 Stok candaan receh seumur hidup<br>
+            💌 Cinta yang nggak bisa diretur
+        </div>
+
+        <p class="small-note">
+            Status pesanan: DIKIRIM DENGAN SEPENUH HATI!
+        </p>
+    </section>
+
+    <!-- SLIDE 5 -->
+    <section class="card">
+        <div class="emoji">🥰</div>
+        <h1>Why You're Special</h1>
+        <p>Ada banyak alasan kenapa kamu spesial buat aku.</p>
+
+        <div class="reason-list">
+            <div class="reason">💙 Karena kamu adalah kamu.</div>
+            <div class="reason">😊 Karena senyummu bisa bikin hariku lebih baik.</div>
+            <div class="reason">🤍 Karena kamu selalu punya tempat di pikiranku.</div>
+            <div class="reason">🌷 Karena hal sederhana terasa menyenangkan bersamamu.</div>
+            <div class="reason">🫶 Karena aku bersyukur bisa mengenalmu.</div>
+        </div>
+    </section>
+
+    <!-- SLIDE 6 -->
+    <section class="card">
+        <div class="emoji">☁️</div>
+        <h1>Little Things I Love</h1>
+        <p>
+            Aku suka hal-hal kecil tentang kamu.
+            Cara kamu bercerita, cara kamu tertawa,
+            bahkan tingkah random kamu yang kadang
+            bikin aku geleng-geleng kepala.
+        </p>
+        <div class="message-box">
+            Nggak harus selalu sempurna.
+            Jadi diri kamu sendiri aja,
+            karena versi kamu yang sekarang pun
+            sudah punya tempat spesial di hati aku.
+        </div>
+    </section>
+
+    <!-- SLIDE 7 -->
+    <section class="card">
+        <div class="emoji">🤣💙</div>
+        <h1>Birthday Rules!</h1>
+        <p>Karena hari ini kamu ulang tahun, ada beberapa aturan baru:</p>
+
+        <div class="reason-list">
+            <div class="reason">1. Wajib bahagia hari ini!</div>
+            <div class="reason">2. Dilarang merasa kurang berharga.</div>
+            <div class="reason">3. Harus makan yang enak-enak.</div>
+            <div class="reason">4. Kalau capek, wajib istirahat.</div>
+            <div class="reason">5. Jangan lupa sayang aku. Hehehe. 🤭</div>
+        </div>
+    </section>
+
+    <!-- SLIDE 8 -->
+    <section class="card">
+        <div class="emoji">🌟</div>
+        <h1>My Wishes For You</h1>
+        <p>
+            Semoga di umur 17 tahun ini,
+            semua hal baik datang menghampirimu.
+        </p>
+
+        <div class="message-box">
+            Semoga sehat selalu, panjang umur,
+            dimudahkan semua urusannya,
+            dilancarkan sekolah dan cita-citanya,
+            selalu dikelilingi orang baik,
+            dan semua impianmu satu per satu tercapai.
+        </div>
+
+        <p class="small-note">
+            Aku akan selalu mendoakan yang terbaik untukmu. 💙
+        </p>
+    </section>
+
+    <!-- SLIDE 9 -->
+    <section class="card">
+        <div class="emoji">💞</div>
+        <h1>One More Thing...</h1>
+        <p>
+            Kalau suatu hari dunia terasa berat,
+            jangan merasa harus menghadapi semuanya sendirian.
+            Kamu boleh cerita, boleh istirahat,
+            dan boleh meminta bantuan.
+        </p>
+        <div class="message-box">
+            Aku mungkin nggak selalu punya jawaban
+            untuk semua masalahmu,
+            tapi aku ingin menjadi seseorang
+            yang mau mendengarkan ceritamu.
+        </div>
+    </section>
+
+    <!-- SLIDE 10: 3 LILIN TANPA KUE -->
+    <section class="card">
+        <div class="emoji">🕯️💙</div>
+        <h1>Make A Wish!</h1>
+        <p>
+            Ada tiga lilin kecil untuk tiga harapan.
+            Tekan satu per satu apinya untuk meniup lilin!
+        </p>
+
+        <div class="candle-area">
+            <div class="candle-wrap" onclick="blow(this)">
+                <div class="flame"></div>
+                <div class="candle"></div>
+                <div class="candle-label">Harapan 1</div>
+            </div>
+
+            <div class="candle-wrap" onclick="blow(this)">
+                <div class="flame"></div>
+                <div class="candle"></div>
+                <div class="candle-label">Harapan 2</div>
+            </div>
+
+            <div class="candle-wrap" onclick="blow(this)">
+                <div class="flame"></div>
+                <div class="candle"></div>
+                <div class="candle-label">Harapan 3</div>
+            </div>
+        </div>
+
+        <div id="candleMessage">
+            Yuk, tiup ketiga lilinnya! 💨
+        </div>
+        <p class="small-note">
+            Jangan lupa buat permohonan di dalam hati. ✨
+        </p>
+    </section>
+
+    <!-- SLIDE 11 -->
+    <section class="card">
+        <div class="final-heart">💙</div>
+        <h1>Once Again, Happy Birthday!</h1>
+        <p>
+            Selamat ulang tahun, Haikal.
+            Terima kasih sudah menjadi bagian
+            dari cerita indah ini.
+        </p>
+
+        <div class="message-box">
+            Tetap jadi Haikal yang aku kenal.
+            Terus tumbuh, terus berjuang,
+            dan jangan pernah berhenti bermimpi.
+            Semoga hari-harimu dipenuhi kebahagiaan.
+            <br><br>
+            I love you, today and always. 💙
+        </div>
+
+        <p class="small-note">
+            Made with love, especially for you. ♡
+        </p>
+
+        <button class="nav-btn" onclick="restartWebsite()" style="margin-top:22px">
+            Ulangi dari Awal ↻
+        </button>
+    </section>
+
+    <div class="navigation">
+        <button class="nav-btn secondary" id="prevBtn" onclick="changeSlide(-1)">
+            ← Kembali
+        </button>
+        <button class="nav-btn" id="nextBtn" onclick="changeSlide(1)">
+            Selanjutnya →
+        </button>
+    </div>
+
+    <div class="slide-number" id="slideNumber">Slide 1 dari 11</div>
+    <div class="footer">Made with 💙 for Haikal</div>
+</main>
+
+<script>
+/* LOADING */
+window.addEventListener("load", function() {
+    setTimeout(function() {
+        document.getElementById("loading").style.display = "none";
+        document.getElementById("lockScreen").style.display = "flex";
+    }, 2500);
+});
+
+/* PASSWORD */
+let enteredCode = "";
+const correctCode = "291209";
+
+function updateCode() {
+    document.getElementById("codeDisplay").textContent =
+        enteredCode.length ? "● ".repeat(enteredCode.length) : "••••••";
+}
+
+function pressKey(number) {
+    if (enteredCode.length < 6) {
+        enteredCode += number;
+        updateCode();
+    }
+}
+
+function clearCode() {
+    enteredCode = "";
+    updateCode();
+
+    document.getElementById("hint").textContent =
+        "Hint: tanggal yang punya arti spesial buat kita 😉";
+}
+
+function checkCode() {
+    if (enteredCode === correctCode) {
+        document.getElementById("lockScreen").style.display = "none";
+        document.getElementById("successScreen").style.display = "flex";
+        celebrate();
+    } else {
+        document.getElementById("hint").textContent =
+            "Eitsss, kode belum tepat! Hint: tanggal dan bulan yang spesial. 💙";
+
+        enteredCode = "";
+        updateCode();
+    }
+}
+
+/* MASUK KE WEBSITE SETELAH MENEKAN OK */
+function enterWebsite() {
+    document.getElementById("successScreen").style.display = "none";
+    document.getElementById("website").style.display = "block";
+
+    showSlide(0);
+    celebrate();
+}
+
+/* SLIDES */
+let currentSlide = 0;
+const slides = document.querySelectorAll(".card");
+const totalSlides = slides.length;
+
+function showSlide(index) {
+    if (index < 0 || index >= totalSlides) return;
+
+    currentSlide = index;
+
+    slides.forEach((slide, i) => {
+        slide.classList.toggle("active", i === currentSlide);
+    });
+
+    document.getElementById("progress").style.width =
+        ((currentSlide + 1) / totalSlides * 100) + "%";
+
+    document.getElementById("progressLabel").textContent =
+        (currentSlide + 1) + " / " + totalSlides;
+
+    document.getElementById("slideNumber").textContent =
+        "Slide " + (currentSlide + 1) + " dari " + totalSlides;
+
+    document.getElementById("prevBtn").style.display =
+        currentSlide === 0 ? "none" : "inline-block";
+
+    document.getElementById("nextBtn").style.display =
+        currentSlide === totalSlides - 1 ? "none" : "inline-block";
+
+    window.scrollTo({ top: 0, behavior: "smooth" });
+
+    if (currentSlide === 9) {
+        resetCandles();
+    }
+
+    if (currentSlide === 10) {
+        celebrate();
+    }
+}
+
+function changeSlide(direction) {
+    showSlide(currentSlide + direction);
+}
+
+/* CANDLES */
+let candlesBlown = 0;
+
+function blow(candle) {
+    if (candle.classList.contains("off")) return;
+
+    candle.classList.add("off");
+    candlesBlown++;
+
+    if (candlesBlown === 1) {
+        document.getElementById("candleMessage").textContent =
+            "Satu harapan sudah diterbangkan! ✨";
+    } else if (candlesBlown === 2) {
+        document.getElementById("candleMessage").textContent =
+            "Dua harapan sudah diterbangkan! 💙";
+    } else if (candlesBlown === 3) {
+        document.getElementById("candleMessage").textContent =
+            "YAY! Semua lilin sudah padam! Semoga semua harapanmu terkabul! 🎉💗";
+
+        celebrate();
+    }
+}
+
+function resetCandles() {
+    candlesBlown = 0;
+
+    document.querySelectorAll(".candle-wrap").forEach(candle => {
+        candle.classList.remove("off");
+    });
+
+    document.getElementById("candleMessage").textContent =
+        "Yuk, tiup ketiga lilinnya! 💨";
+}
+
+/* SPRINKLE SUPER RAMAI */
+let sprinkleRainTimer = null;
+
+const sprinkleSymbols = [
+    "💙", "🩵", "🤍", "💗", "💕",
+    "✨", "🌟", "⭐", "🌸", "🦋",
+    "♡", "🎀", "💫", "❄️", "🎉",
+    "💎", "🌷", "🫧", "💐", "🥳"
+];
+
+function celebrate() {
+    // Hentikan hujan sebelumnya agar efek tidak menumpuk tanpa batas.
+    if (sprinkleRainTimer) {
+        clearInterval(sprinkleRainTimer);
+        sprinkleRainTimer = null;
+    }
+
+    // Sprinkle langsung dalam jumlah banyak.
+    for (let i = 0; i < 250; i++) {
+        createSprinkle();
+    }
+
+    // Tambahan sprinkle bertubi-tubi selama beberapa detik.
+    let rounds = 0;
+    sprinkleRainTimer = setInterval(() => {
+        for (let i = 0; i < 25; i++) {
+            createSprinkle();
+        }
+
+        rounds++;
+        if (rounds >= 20) {
+            clearInterval(sprinkleRainTimer);
+            sprinkleRainTimer = null;
+        }
+    }, 250);
+}
+
+function createSprinkle() {
+    const item = document.createElement("div");
+    item.className = "confetti";
+    item.textContent =
+        sprinkleSymbols[Math.floor(Math.random() * sprinkleSymbols.length)];
+
+    item.style.left = Math.random() * 100 + "vw";
+    item.style.fontSize = (14 + Math.random() * 22) + "px";
+    item.style.animationDuration = (2.5 + Math.random() * 3) + "s";
+    item.style.animationDelay = (Math.random() * .8) + "s";
+
+    document.body.appendChild(item);
+    setTimeout(() => item.remove(), 7000);
+}
+
+/* RESTART */
+function restartWebsite() {
+    enteredCode = "";
+    updateCode();
+
+    document.getElementById("hint").textContent =
+        "Hint: tanggal yang punya arti spesial buat kita 😉";
+
+    document.getElementById("website").style.display = "none";
+    document.getElementById("successScreen").style.display = "none";
+    document.getElementById("lockScreen").style.display = "flex";
+
+    resetCandles();
+    currentSlide = 0;
+
+    window.scrollTo(0, 0);
+}
+</script>
+
+</body>
+</html>
